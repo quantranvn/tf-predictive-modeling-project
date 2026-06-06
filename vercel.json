@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "python3 scripts/benchmark_ct.py --strict && node web/smoke-test.mjs",
+  "outputDirectory": "web",
+  "cleanUrls": true
+}

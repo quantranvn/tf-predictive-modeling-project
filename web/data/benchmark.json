@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-06-06T00:00:00Z",
+  "source": {
+    "predictions": "outputs/timeseries_predictions.csv",
+    "frozenHoldout": "outputs/frozen_holdout_predictions.csv"
+  },
+  "window": {
+    "start": "2020-11",
+    "end": "2024-02",
+    "months": 40
+  },
+  "champion": {
+    "key": "arima",
+    "name": "ARIMA",
+    "shortName": "AR",
+    "scope": "walk-forward",
+    "latestForecast": 136.876628518521,
+    "latestActual": 120.0,
+    "mse": 6857.07662745009,
+    "mae": 51.196947161617345,
+    "r2": 0.6220450038832988,
+    "improvementVsNaiveMaePct": 6.404118534520394,
+    "gatePassed": true
+  },
+  "guardrail": {
+    "baseline": "naive_last",
+    "baselineMae": 54.7,
+    "baselineR2": 0.5704964555230052,
+    "maeMargin": 3.5030528383826574,
+    "r2Margin": 0.05154854836029362,
+    "passed": true
+  },
+  "models": [
+    { "key": "arima", "name": "ARIMA", "shortName": "AR", "scope": "walk-forward", "mse": 6857.07662745009, "mae": 51.196947161617345, "r2": 0.6220450038832988, "gatePassed": true },
+    { "key": "naive_last", "name": "Naive Last", "shortName": "NL", "scope": "baseline", "mse": 7792.3, "mae": 54.7, "r2": 0.5704964555230052, "gatePassed": true },
+    { "key": "lasso_wf", "name": "Walk-forward Lasso", "shortName": "LS", "scope": "walk-forward", "mse": 9026.005174710956, "mae": 74.76219735340025, "r2": 0.5024958978727652, "gatePassed": false },
+    { "key": "rf_wf", "name": "Random Forest", "shortName": "RF", "scope": "walk-forward", "mse": 9219.573289699998, "mae": 70.76344999999999, "r2": 0.4918266228852102, "gatePassed": false },
+    { "key": "holt_winters", "name": "Holt-Winters", "shortName": "HW", "scope": "walk-forward", "mse": 10090.850255257723, "mae": 75.35155266634789, "r2": 0.4438027345687692, "gatePassed": false },
+    { "key": "lgbm_wf", "name": "LightGBM", "shortName": "LG", "scope": "walk-forward", "mse": 10457.864576611613, "mae": 78.81543419618622, "r2": 0.4235732834573753, "gatePassed": false },
+    { "key": "xgb_wf", "name": "XGBoost", "shortName": "XG", "scope": "walk-forward", "mse": 11695.07241775075, "mae": 76.90156135559081, "r2": 0.3553796624438118, "gatePassed": false },
+    { "key": "prophet", "name": "Prophet", "shortName": "PR", "scope": "walk-forward", "mse": 14820.559612679228, "mae": 91.28696440553637, "r2": 0.18310602969876344, "gatePassed": false },
+    { "key": "sarimax", "name": "SARIMAX", "shortName": "SX", "scope": "walk-forward", "mse": 21335.652239902207, "mae": 98.04833573698242, "r2": -0.17599916080830202, "gatePassed": false },
+    { "key": "naive_seasonal", "name": "Naive Seasonal", "shortName": "NS", "scope": "baseline", "mse": 39897.16726388889, "mae": 173.8375, "r2": -1.1990907375783535, "gatePassed": false },
+    { "key": "frozen_model", "name": "Frozen Lasso", "shortName": "FL", "scope": "holdout", "mse": 3169.723084301198, "mae": 45.154095295572496, "r2": -0.8099846701722684, "gatePassed": false }
+  ],
+  "predictions": [
+    { "date": "2021-11", "actual": 410.0, "arima": 409.02915713884306, "naive_last": 336.0, "lasso_wf": 385.70066187067, "rf_wf": 479.172 },
+    { "date": "2021-12", "actual": 356.0, "arima": 412.9597319463534, "naive_last": 410.0, "lasso_wf": 404.1428701912597, "rf_wf": 441.624 },
+    { "date": "2022-01", "actual": 322.0, "arima": 384.4230817210129, "naive_last": 356.0, "lasso_wf": 390.91215431149715, "rf_wf": 433.962 },
+    { "date": "2022-02", "actual": 223.0, "arima": 354.41078782236957, "naive_last": 322.0, "lasso_wf": 450.01412877743434, "rf_wf": 446.308 },
+    { "date": "2022-03", "actual": 258.0, "arima": 288.4982184323567, "naive_last": 223.0, "lasso_wf": 407.49309216140045, "rf_wf": 316.486 },
+    { "date": "2022-04", "actual": 232.0, "arima": 264.75585194588797, "naive_last": 258.0, "lasso_wf": 390.36962580953355, "rf_wf": 304.24 },
+    { "date": "2022-05", "actual": 235.0, "arima": 247.39251412824765, "naive_last": 232.0, "lasso_wf": 345.3890053649517, "rf_wf": 310.18 },
+    { "date": "2022-06", "actual": 257.0, "arima": 239.00727158494632, "naive_last": 235.0, "lasso_wf": 331.64393287754365, "rf_wf": 267.398 },
+    { "date": "2022-07", "actual": 180.0, "arima": 246.9635641566025, "naive_last": 257.0, "lasso_wf": 309.23595489213164, "rf_wf": 266.706 },
+    { "date": "2022-08", "actual": 228.0, "arima": 217.11137712544092, "naive_last": 180.0, "lasso_wf": 293.50172147469596, "rf_wf": 240.896 },
+    { "date": "2022-09", "actual": 212.0, "arima": 215.99716742421543, "naive_last": 228.0, "lasso_wf": 284.01446493625986, "rf_wf": 249.25 },
+    { "date": "2022-10", "actual": 213.0, "arima": 216.1596240699841, "naive_last": 212.0, "lasso_wf": 275.1327919335381, "rf_wf": 358.914 },
+    { "date": "2022-11", "actual": 221.0, "arima": 213.97749863121325, "naive_last": 213.0, "lasso_wf": 260.640446014359, "rf_wf": 231.81 },
+    { "date": "2022-12", "actual": 251.0, "arima": 217.08557359338295, "naive_last": 221.0, "lasso_wf": 250.4631987971049, "rf_wf": 278.088 },
+    { "date": "2023-01", "actual": 196.0, "arima": 233.57501325691368, "naive_last": 251.0, "lasso_wf": 256.4059069167902, "rf_wf": 247.268 },
+    { "date": "2023-02", "actual": 242.0, "arima": 219.11773835709556, "naive_last": 196.0, "lasso_wf": 316.76044844047277, "rf_wf": 286.196 },
+    { "date": "2023-03", "actual": 220.0, "arima": 225.61245411643299, "naive_last": 242.0, "lasso_wf": 247.8855508942355, "rf_wf": 256.06 },
+    { "date": "2023-04", "actual": 211.0, "arima": 225.94690918753628, "naive_last": 220.0, "lasso_wf": 274.2494845267028, "rf_wf": 240.876 },
+    { "date": "2023-05", "actual": 209.0, "arima": 218.02559268225664, "naive_last": 211.0, "lasso_wf": 244.10521432455752, "rf_wf": 225.712 },
+    { "date": "2023-06", "actual": 195.0, "arima": 212.63753051288515, "naive_last": 209.0, "lasso_wf": 246.26025993499553, "rf_wf": 214.162 },
+    { "date": "2023-07", "actual": 148.0, "arima": 203.87805845290393, "naive_last": 195.0, "lasso_wf": 236.16597437656003, "rf_wf": 197.016 },
+    { "date": "2023-08", "actual": 239.0, "arima": 176.40300179416263, "naive_last": 148.0, "lasso_wf": 224.51357698276442, "rf_wf": 198.802 },
+    { "date": "2023-09", "actual": 227.0, "arima": 199.82794261115333, "naive_last": 239.0, "lasso_wf": 225.12541138368707, "rf_wf": 220.43 },
+    { "date": "2023-10", "actual": 141.0, "arima": 219.05648560665983, "naive_last": 227.0, "lasso_wf": 242.25784335267934, "rf_wf": 223.958 },
+    { "date": "2023-11", "actual": 162.0, "arima": 184.76159369961243, "naive_last": 141.0, "lasso_wf": 241.72867986680455, "rf_wf": 226.106 },
+    { "date": "2023-12", "actual": 152.0, "arima": 167.75760070346507, "naive_last": 162.0, "lasso_wf": 200.0643364303226, "rf_wf": 200.862 },
+    { "date": "2024-01", "actual": 113.0, "arima": 159.59842405181837, "naive_last": 152.0, "lasso_wf": 196.82336448723146, "rf_wf": 177.772 },
+    { "date": "2024-02", "actual": 120.0, "arima": 136.876628518521, "naive_last": 113.0, "lasso_wf": 187.68512458623587, "rf_wf": 168.248 }
+  ]
+}
